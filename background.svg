@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#050505"/>
+      <stop offset=".45" stop-color="#2a2a2a"/>
+      <stop offset=".72" stop-color="#6a6a6a"/>
+      <stop offset="1" stop-color="#b4b4b4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="68%" r="45%">
+      <stop stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="city" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#1a1a1a"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <circle cx="1150" cy="610" r="86" fill="#f2f2f2" opacity=".9"/>
+  <path d="M0 660h90v-90h60v90h80V520h70v140h110v-70h60v70h120V480h80v180h120v-95h70v95h130V530h80v130h110v-60h60v60h130V500h90v160h120v-80h60v80h100v240H0Z" fill="url(#city)" opacity=".8"/>
+  <g fill="#ffffff" opacity=".5">
+    <rect x="175" y="540" width="4" height="6"/><rect x="195" y="558" width="4" height="6"/>
+    <rect x="430" y="505" width="4" height="6"/><rect x="450" y="525" width="4" height="6"/>
+    <rect x="760" y="555" width="4" height="6"/><rect x="780" y="575" width="4" height="6"/>
+    <rect x="1075" y="520" width="4" height="6"/><rect x="1095" y="540" width="4" height="6"/>
+    <rect x="1350" y="525" width="4" height="6"/><rect x="1370" y="545" width="4" height="6"/>
+  </g>
+  <rect y="780" width="1600" height="120" fill="#050505" opacity=".9"/>
+</svg>
