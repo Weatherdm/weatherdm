@@ -1,9 +1,10 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Dither from './components/Dither';
 import FaultyTerminal from './components/FaultyTerminal';
 import FolderFloat from './components/FolderFloat';
 import LineWaves from './components/LineWaves';
 import ModelViewer from './components/ModelViewer';
+import MusicPlayer, { type MusicPlayerHandle } from './components/MusicPlayer';
 import ReflectiveCard from './components/ReflectiveCard';
 import StrokeText from './components/StrokeText';
 import TearTicket from './components/TearTicket';
@@ -104,6 +105,7 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [intro, setIntro] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
+  const musicRef = useRef<MusicPlayerHandle>(null);
 
   useEffect(() => {
     document.body.style.overflow = intro ? 'hidden' : '';
@@ -115,6 +117,7 @@ export default function App() {
   const enterSite = () => {
     if (introLeaving) return;
     setIntroLeaving(true);
+    musicRef.current?.start();
     window.setTimeout(() => {
       setIntro(false);
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -277,7 +280,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Фото справа + поток данных */}
+            {/* Фото справа + музыка */}
+            <div className="flex flex-col gap-5">
             <div className="reveal relative" style={{ '--delay': '.2s' } as CSSProperties}>
               <div className="card relative overflow-hidden rounded-[28px]">
                 <div
@@ -324,6 +328,9 @@ export default function App() {
               <div className="absolute -bottom-5 -right-2 hidden rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/70 backdrop-blur sm:block">
                 смена фона · 5 сек
               </div>
+            </div>
+
+            <MusicPlayer ref={musicRef} />
             </div>
           </div>
         </section>
